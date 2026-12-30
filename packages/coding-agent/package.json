@@ -40,9 +40,9 @@
 		"prepublishOnly": "npm run clean && npm run build && npm run shrinkwrap"
 	},
 	"dependencies": {
-		"@earendil-works/pi-agent-core": "^0.80.15",
-		"@earendil-works/pi-ai": "^0.80.15",
-		"@earendil-works/pi-tui": "^0.80.15",
+		"@upskillsafrica/gihanga-agent": "file:../gihanga-cli/packages/gihanga-agent",
+		"@upskillsafrica/gihanga-ai": "file:../gihanga-cli/packages/gihanga-ai",
+		"@upskillsafrica/gihanga-tui": "file:../gihanga-cli/packages/gihanga-tui",
 		"@silvia-odwyer/photon-node": "0.3.4",
 		"@supabase/supabase-js": "2.117.2",
 		"chalk": "5.6.2",
