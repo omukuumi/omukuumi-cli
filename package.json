@@ -1,5 +1,5 @@
 {
-	"name": "pi-monorepo",
+	"name": "omukuumi-monorepo",
 	"private": true,
 	"type": "module",
 	"workspaces": [
@@ -12,7 +12,7 @@
 	],
 	"scripts": {
 		"clean": "npm run clean --workspaces",
-		"build": "if [ \"$SKIP_AI\" = \"true\" ]; then (cd packages/ai && npm run build) || echo 'AI package build had errors, continuing...'; cd packages/tui && npm run build && cd ../agent && npm run build && cd ../coding-agent && npm run build && cd ../orchestrator && npm run build; else cd packages/tui && npm run build && cd ../ai && npm run build && cd ../agent && npm run build && cd ../coding-agent && npm run build && cd ../orchestrator && npm run build; fi",
+		"build": "cd packages/tui && npm run build && cd ../ai && npm run build && cd ../agent && npm run build && cd ../coding-agent && npm run build && cd ../orchestrator && npm run build",
 		"check": "biome check --write --error-on-warnings . && npm run check:pinned-deps && npm run check:ts-imports && npm run check:shrinkwrap && npm run check:install-lock:coding-agent && tsgo --noEmit && npm run check:browser-smoke",
 		"check:browser-smoke": "node scripts/check-browser-smoke.mjs",
 		"check:pinned-deps": "node scripts/check-pinned-deps.mjs",
@@ -57,8 +57,8 @@
 	},
 	"version": "0.80.15",
 	"overrides": {
-    "playwright-core": "1.62.1",
-    "chromium-bidi": "157.0.8099-0",
+		"playwright-core": "1.62.1",
+		"chromium-bidi": "157.0.8099-0",
 		"rimraf": "6.1.2",
 		"gaxios": {
 			"rimraf": "6.1.2"
